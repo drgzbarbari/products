@@ -1,0 +1,57 @@
+[
+  {
+    "name": "کیبورد Dell",
+    "qty": 10,
+    "price": 1600000
+  },
+  {
+    "name": "کیبورد تخت HP",
+    "qty": 1,
+    "price": 1500000
+  },
+  {
+    "name": "کیبورد Kensignton",
+    "qty": 1,
+    "price": 1600000
+  },
+  {
+    "name": "کیبورد Logitech",
+    "qty": 2,
+    "price": 2200000
+  },
+  {
+    "name": "Wireless Mouse",
+    "qty": 14,
+    "price": 700000
+  },
+  {
+    "name": "موس سیمی اورجینال",
+    "qty": 6,
+    "price": 800000
+  },
+  {
+    "name": "Headset Mengzu",
+    "qty": 1,
+    "price": 3700000
+  },
+  {
+    "name": "Rapoo VH360",
+    "qty": 1,
+    "price": 6600000
+  },
+  {
+    "name": "Mouse RGB uc",
+    "qty": 3,
+    "price": 700000
+  },
+  {
+    "name": "Box WD Element",
+    "qty": 3,
+    "price": 1500000
+  },
+  {
+    "name": "Keyboard Kumara",
+    "qty": 1,
+    "price": 7700000
+  }
+]
