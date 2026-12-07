@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لپ‌تاپ شاپ | لیست محصولات</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+      media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+</noscript>
+
+<style>
+  :root {
+    --tech-1: #0B1E3A;
+    --tech-2: #1E4F8F;
+    --tech-3: #22D3EE;
+    --tech-4: #7DD3FC;
+    --tech-bg1: #EAF2FB;
+    --tech-bg2: #F5FAFF;
+    --ink: #0E2039;
+    --muted: #4B6B8F;
+    --line: #C9DCF0;
+    --card: rgba(255, 255, 255, 0.96);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', 'Iranian Sans', sans-serif;
+    background: linear-gradient(160deg, var(--tech-bg1) 0%, var(--tech-bg2) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1.5rem;
+    color: var(--ink);
+  }
+
+  .app-container {
+    max-width: 1000px;
+    width: 100%;
+    background: var(--card);
+    border-radius: 2rem;
+    box-shadow: 0 18px 40px -18px rgba(11, 30, 58, 0.35), 0 0 0 1px var(--line);
+    padding: 2rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-container::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--tech-1), var(--tech-2) 40%, var(--tech-3));
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .logo-mark {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, var(--tech-1), var(--tech-2));
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 8px 18px -8px var(--tech-2);
+  }
+  .badge-number {
+    display: inline-block;
+    background: var(--tech-1);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 40px;
+    padding: 0.28rem 1.1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 12px -6px var(--tech-2);
+  }
+
+  h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--tech-1);
+    display: flex; align-items: center; gap: 0.7rem;
+    margin-bottom: 0.3rem;
+    flex-wrap: wrap;
+    letter-spacing: -0.3px;
+  }
+  h1 span {
+    background: linear-gradient(135deg, var(--tech-3), var(--tech-4));
+    padding: 0.25rem 1rem;
+    border-radius: 60px;
+    font-size: 0.95rem;
+    color: var(--tech-1);
+    font-weight: 700;
+  }
+  .subhead {
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 1.6rem;
+    border-right: 4px solid var(--tech-3);
+    padding-right: 1rem;
+    font-size: 0.98rem;
+  }
+
+  /* ---- totals ---- */
+  .totals-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
+  }
+  .total-card {
+    background: linear-gradient(145deg, #F5FAFF, #EAF3FC);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .total-card::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 4px;
+    background: var(--tech-3);
+  }
+  .total-icon { font-size: 1.6rem; line-height: 1; }
+  .total-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+  .total-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.2px;
+  }
+  .total-value {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--tech-1);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.2px;
+    word-break: break-word;
+  }
+  .total-value small {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-right: 0.25rem;
+  }
+
+  /* ---- table ---- */
+  .table-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 18px -12px rgba(30, 79, 143, 0.4);
+    background: #fff;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+  }
+  thead {
+    background: linear-gradient(135deg, var(--tech-1), var(--tech-2));
+    color: #fff;
+  }
+  thead th {
+    padding: 0.95rem 1.1rem;
+    text-align: right;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  thead th:first-child { text-align: center; width: 60px; }
+  thead th.num { text-align: center; width: 120px; }
+  thead th.price-col { text-align: left; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--line);
+    transition: background 0.12s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #F8FBFF; }
+  tbody tr:hover { background: #EEF6FF; }
+
+  tbody td {
+    padding: 0.85rem 1.1rem;
+    color: var(--ink);
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  tbody td.idx {
+    text-align: center;
+    color: var(--muted);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    width: 60px;
+  }
+  tbody td.name { font-weight: 700; }
+  tbody td.qty {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  tbody td.qty .qty-badge {
+    display: inline-block;
+    min-width: 42px;
+    padding: 0.18rem 0.6rem;
+    border-radius: 30px;
+    background: #EAF3FC;
+    color: var(--tech-2);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  tbody td.qty .qty-badge.low {
+    background: #FFF1F4;
+    color: #B02A4A;
+  }
+  tbody td.price {
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    color: var(--tech-1);
+    white-space: nowrap;
+  }
+  tbody td.price small {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-right: 0.25rem;
+  }
+
+  tfoot td {
+    padding: 0.95rem 1.1rem;
+    background: linear-gradient(145deg, #F5FAFF, #EAF3FC);
+    border-top: 2px solid var(--tech-3);
+    font-weight: 800;
+    color: var(--tech-1);
+  }
+  tfoot td.label {
+    text-align: left;
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  tfoot td.qty-total { text-align: center; font-variant-numeric: tabular-nums; }
+  tfoot td.price-total {
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.05rem;
+  }
+  tfoot td.price-total small {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-right: 0.25rem;
+  }
+
+  /* ---- states ---- */
+  .state-box {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: #F1F7FE;
+    border-radius: 14px;
+    border: 2px dashed var(--line);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .state-box .icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 0.7rem;
+    opacity: 0.75;
+  }
+  .state-box.error {
+    background: #FFF6F8;
+    border-color: #F3B6C4;
+    color: #B02A4A;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .spinner {
+    width: 34px; height: 34px;
+    border: 3px solid var(--line);
+    border-top-color: var(--tech-2);
+    border-radius: 50%;
+    margin: 0 auto 0.9rem;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .updated-at {
+    text-align: center;
+    margin-top: 1.4rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  @media (max-width: 640px) {
+    .app-container { padding: 1.4rem; }
+    h1 { font-size: 1.6rem; }
+    thead th, tbody td, tfoot td { padding: 0.7rem 0.7rem; font-size: 0.88rem; }
+    thead th:first-child, tbody td.idx { width: 42px; }
+    thead th.num, tbody td.qty { width: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="brand-row">
+    <div class="logo-mark">💻</div>
+    <div><div class="badge-number">#1</div></div>
+  </div>
+
+  <h1>لپ‌تاپ شاپ <span>لیست محصولات</span></h1>
+  <div class="subhead">جدول موجودی لپ‌تاپ‌ها — خوانده‌شده از فایل <code>products.json</code></div>
+
+  <div id="content">
+    <div class="loading">
+      <div class="spinner"></div>
+      در حال بارگذاری محصولات…
+    </div>
+  </div>
+
+  <div class="updated-at" id="updatedAt"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var contentEl   = document.getElementById('content');
+  var updatedAtEl = document.getElementById('updatedAt');
+  var DATA_URL    = 'products.json';
+
+  // ---- Persian number / thousands helpers ----
+  function faNumber(n) {
+    try { return Number(n).toLocaleString('fa-IR'); }
+    catch (e) { return String(n); }
+  }
+  function formatThousands(num) {
+    if (num === '' || num == null) return '';
+    var str = String(num).replace(/[^\d]/g, '');
+    if (str === '') return '';
+    str = str.replace(/^0+(?=\d)/, '');
+    return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function escapeHtml(text) {
+    var d = document.createElement('div');
+    d.textContent = text == null ? '' : text;
+    return d.innerHTML;
+  }
+
+  // ---- Render ----
+  function renderEmpty() {
+    contentEl.innerHTML =
+      '<div class="state-box">' +
+        '<span class="icon">📭</span>' +
+        'هیچ محصولی در فایل پیدا نشد.' +
+      '</div>';
+  }
+
+  function renderError(msg) {
+    contentEl.innerHTML =
+      '<div class="state-box error">' +
+        '<span class="icon">⚠️</span>' +
+        escapeHtml(msg) +
+      '</div>';
+  }
+
+  function renderTable(items) {
+    if (!Array.isArray(items) || items.length === 0) {
+      renderEmpty();
+      return;
+    }
+
+    var qtySum = 0;
+    var priceSum = 0;
+
+    var rows = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var name = String(it.name != null ? it.name : '—');
+      var qty  = Number(it.qty) || 0;
+      var price = Number(it.price) || 0;
+      var lineValue = qty * price;
+
+      qtySum += qty;
+      priceSum += lineValue;
+
+      var lowClass = qty <= 2 ? ' low' : '';
+
+      rows +=
+        '<tr>' +
+          '<td class="idx">' + faNumber(i + 1) + '</td>' +
+          '<td class="name">' + escapeHtml(name) + '</td>' +
+          '<td class="qty"><span class="qty-badge' + lowClass + '">' + faNumber(qty) + '</span></td>' +
+          '<td class="price">' + formatThousands(price) + ' <small>تومان</small></td>' +
+        '</tr>';
+    }
+
+    contentEl.innerHTML =
+      '<div class="totals-panel">' +
+        '<div class="total-card">' +
+          '<div class="total-icon">📦</div>' +
+          '<div class="total-body">' +
+            '<span class="total-label">تعداد مدل‌ها</span>' +
+            '<span class="total-value">' + faNumber(items.length) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="total-card">' +
+          '<div class="total-icon">🔢</div>' +
+          '<div class="total-body">' +
+            '<span class="total-label">مجموع تعداد</span>' +
+            '<span class="total-value">' + faNumber(qtySum) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="total-card">' +
+          '<div class="total-icon">💰</div>' +
+          '<div class="total-body">' +
+            '<span class="total-label">مجموع ارزش</span>' +
+            '<span class="total-value">' + formatThousands(priceSum) + ' <small>تومان</small></span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="table-wrap">' +
+        '<table>' +
+          '<thead>' +
+            '<tr>' +
+              '<th>#</th>' +
+              '<th>نام مدل</th>' +
+              '<th class="num">تعداد</th>' +
+              '<th class="price-col">قیمت واحد</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' + rows + '</tbody>' +
+          '<tfoot>' +
+            '<tr>' +
+              '<td class="label" colspan="2">جمع کل</td>' +
+              '<td class="qty-total">' + faNumber(qtySum) + '</td>' +
+              '<td class="price-total">' + formatThousands(priceSum) + ' <small>تومان</small></td>' +
+            '</tr>' +
+          '</tfoot>' +
+        '</table>' +
+      '</div>';
+  }
+
+  // ---- Fetch data ----
+  function load() {
+    // cache-buster so GitHub Pages always serves the latest file
+    var url = DATA_URL + '?v=' + Date.now();
+
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('فایل products.json یافت نشد (کد ' + res.status + ')');
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) {
+          renderError('ساختار فایل JSON باید آرایه‌ای از محصولات باشد.');
+          return;
+        }
+        renderTable(data);
+        var now = new Date();
+        try {
+          updatedAtEl.textContent = 'آخرین بارگذاری: ' + now.toLocaleString('fa-IR');
+        } catch (e) {
+          updatedAtEl.textContent = 'آخرین بارگذاری: ' + now.toLocaleString();
+        }
+      })
+      .catch(function (err) {
+        renderError(err && err.message ? err.message : 'خطا در بارگذاری محصولات.');
+      });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
